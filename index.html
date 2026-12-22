@@ -1,128 +1,132 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#170d20">
-  <title>Для Сабрины ❤️</title>
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap');
-    :root{--pink:#ff8eae;--rose:#f45f91;--cream:#fff4f7;--muted:#d8c4d2}
-    *{box-sizing:border-box}
-    body{margin:0;min-height:100vh;color:var(--cream);font-family:Manrope,system-ui,sans-serif;background:radial-gradient(ellipse at 15% 15%,#512343 0,transparent 36%),radial-gradient(ellipse at 90% 80%,#422044 0,transparent 34%),linear-gradient(145deg,#100b18,#211024 55%,#130d1b);overflow-x:hidden}
-    body:before,body:after{content:"";position:fixed;width:280px;height:280px;border:1px solid #ffffff12;border-radius:50%;pointer-events:none}
-    body:before{top:-130px;right:-100px}.body:after{bottom:-170px;left:-110px}
-    .glow{position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 45%,#ff6d9b12,transparent 48%)}
-    .wrap{width:min(100% - 32px,760px);margin:0 auto;padding:38px 0 52px;position:relative}
-    .topline{display:flex;justify-content:center;align-items:center;gap:9px;color:#f7b7cc;font-size:11px;letter-spacing:.24em;text-transform:uppercase;margin:4px 0 26px}
-    .topline span{width:25px;height:1px;background:#f7b7cc66}
-    .card{position:relative;border:1px solid #ffffff20;background:linear-gradient(145deg,#ffffff13,#ffffff08);backdrop-filter:blur(18px);border-radius:30px;padding:clamp(25px,6vw,54px);box-shadow:0 25px 90px #0008;overflow:hidden}
-    .card:before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,#ffd5e4aa,transparent)}
-    .eyebrow{text-align:center;color:#ffb3ca;font-size:12px;letter-spacing:.18em;text-transform:uppercase;margin:0 0 16px}
-    h1{font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:clamp(42px,9vw,76px);line-height:1.02;text-align:center;margin:0;color:#fff4f7}
-    h1 em{font-style:normal;color:#ff9fbb}
-    .subtitle{max-width:490px;margin:20px auto 0;text-align:center;color:#e7d5df;line-height:1.8;font-size:15px}
-    .heartline{display:flex;align-items:center;justify-content:center;gap:12px;margin:27px 0 26px;color:#ff9fbb}
-    .heartline:before,.heartline:after{content:"";height:1px;width:62px;background:linear-gradient(90deg,transparent,#ff9fbb88)}
-    .heartline:after{transform:rotate(180deg)}
-    .heart{font-size:22px;animation:pulse 1.8s ease-in-out infinite}
-    @keyframes pulse{50%{transform:scale(1.2)}}
-    .question{font-family:"Playfair Display",Georgia,serif;text-align:center;font-size:clamp(23px,5vw,32px);line-height:1.3;margin:0 0 23px}
-    .actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
-    button{font:700 14px Manrope,sans-serif;border:0;border-radius:999px;padding:15px 25px;cursor:pointer;transition:transform .2s,box-shadow .2s}
-    button:active{transform:scale(.97)}
-    .yes{color:#351326;background:linear-gradient(135deg,#ffd4e1,#ff8eae);box-shadow:0 9px 28px #f45f9140}
-    .yes:hover{transform:translateY(-2px);box-shadow:0 13px 34px #f45f9160}
-    .maybe{color:#f7dce6;background:#ffffff0c;border:1px solid #ffffff2a}
-    .tiny{text-align:center;color:#bda9b9;font-size:11px;margin:20px 0 0}
-    .form{display:none;margin-top:30px;padding-top:27px;border-top:1px solid #ffffff20;animation:appear .5s ease}
-    .form.show{display:block}
-    @keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-    .form h2{font:600 28px "Playfair Display",Georgia,serif;text-align:center;margin:0 0 8px}
-    .form .hint{text-align:center;color:#d5c1cf;font-size:13px;margin:0 0 22px}
-    .fields{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-    label{display:block;color:#f3c8d8;font-size:12px;margin:0 0 7px}
-    input,select{width:100%;border:1px solid #ffffff24;background:#1d1224;color:#fff4f7;border-radius:13px;padding:13px 12px;font:500 14px Manrope,sans-serif;outline:none}
-    input:focus,select:focus{border-color:#ff9fbb;box-shadow:0 0 0 3px #ff9fbb18}
-    select option{background:#211427}
-    .field.full{grid-column:1/-1}
-    .send{width:100%;margin-top:17px}
-    .result{display:none;text-align:center;margin-top:20px;padding:17px;border:1px solid #ff9fbb55;background:#ff9fbb12;border-radius:16px;color:#ffe7ef;line-height:1.7;font-size:14px}
-    .result.show{display:block}
-    .result strong{font-family:"Playfair Display",Georgia,serif;font-size:22px;display:block;margin-bottom:6px}
-    .copy{margin-top:12px;padding:11px 18px;background:#ffffff12;border:1px solid #ffffff2b;color:#fff}
-    .footer{text-align:center;color:#9f8b9e;font-size:11px;margin:22px 0 0;letter-spacing:.04em}
-    .float{position:fixed;bottom:-30px;font-size:18px;opacity:0;pointer-events:none;animation:rise 7s linear forwards}
-    @keyframes rise{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.65}90%{opacity:.5}100%{transform:translateY(-110vh) rotate(35deg);opacity:0}}
-    @media(max-width:520px){.wrap{padding-top:25px}.card{border-radius:24px}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.actions button{width:100%}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#180914">
+<title>Сабрина, моё сердце ❤️</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap');
+:root{--rose:#ff9bb9;--pale:#ffe2eb;--wine:#4b102c;--gold:#f4d7b0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#160811;color:#fff2f6;font-family:Manrope,Arial,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 50% 0%,#7e234b 0%,transparent 42%),radial-gradient(ellipse at 0% 80%,#45152e 0%,transparent 42%),linear-gradient(160deg,#160811,#260d1b 55%,#10070d)}
+body:after{content:"";position:fixed;inset:0;z-index:-1;opacity:.14;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E")}
+main{width:min(100% - 30px,850px);margin:auto;padding:24px 0 55px}
+.hero{min-height:92vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative}
+.kicker{font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:#f4c5d5}
+.ornament{color:var(--gold);font-size:19px;margin:20px 0}
+h1{font:clamp(64px,13vw,112px)/.95 'Great Vibes',cursive;color:#ffd6e2;text-shadow:0 0 45px #ff78a355;margin:8px 0 18px}
+.hero p{max-width:530px;color:#e8cbd6;font-size:14px;line-height:1.9;margin:0 auto}
+.scroll{position:absolute;bottom:25px;color:#caa9b7;font-size:10px;letter-spacing:.2em;text-transform:uppercase}
+.scroll:after{content:"";display:block;width:1px;height:30px;background:linear-gradient(var(--rose),transparent);margin:12px auto 0}
+.panel{border:1px solid #f8d5e322;background:linear-gradient(145deg,#ffffff12,#ffffff05);box-shadow:0 24px 90px #0006,inset 0 1px #ffffff18;border-radius:28px;padding:clamp(24px,6vw,54px);backdrop-filter:blur(15px);margin:0 auto 26px;position:relative;overflow:hidden}
+.panel:before{content:"";position:absolute;top:0;left:15%;width:70%;height:1px;background:linear-gradient(90deg,transparent,#ffcfdfaa,transparent)}
+.section-tag{text-align:center;color:#eeb4c8;letter-spacing:.26em;text-transform:uppercase;font-size:10px;margin:0 0 18px}
+h2{font:clamp(30px,6vw,46px)/1.15 'Playfair Display',Georgia,serif;text-align:center;font-weight:500;margin:0 0 20px}
+.copy{color:#e5cbd5;text-align:center;line-height:2;font-size:14px;max-width:600px;margin:0 auto}
+.signature{font:42px 'Great Vibes',cursive;color:#ffabc5;text-align:center;margin:22px 0 0}
+.photo-frame{width:min(100%,440px);margin:26px auto 0;aspect-ratio:4/3;border:1px solid #ffd6e244;border-radius:20px;background:linear-gradient(135deg,#5b203b,#24101e);display:flex;align-items:center;justify-content:center;text-align:center;padding:25px;color:#f5c8d8;line-height:1.8;font-size:13px;overflow:hidden}
+.photo-frame img{width:100%;height:100%;object-fit:cover}
+.photo-frame input{display:none}
+.photo-frame label{cursor:pointer}
+.heart-divider{color:#ff9dbb;text-align:center;font-size:20px;letter-spacing:13px;margin:26px 0}
+.question{font:clamp(28px,6vw,42px)/1.25 'Playfair Display',Georgia,serif;text-align:center;margin:0 0 24px}
+.buttons{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+button{border:0;border-radius:999px;padding:15px 24px;font:700 13px Manrope;cursor:pointer;transition:.2s}
+button:hover{transform:translateY(-2px)}
+.primary{background:linear-gradient(135deg,#ffe3eb,#ff91b2);color:#4b102c;box-shadow:0 10px 30px #ff76a344}
+.secondary{background:#ffffff0c;border:1px solid #ffffff2c;color:#ffe5ed}
+.form{display:none;margin-top:30px;padding-top:27px;border-top:1px solid #ffffff22}
+.form.show{display:block;animation:fade .5s ease}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label.field{font-size:11px;color:#efbfd0;display:block}
+input,select,textarea{display:block;width:100%;margin-top:7px;border:1px solid #ffffff25;background:#1d0e19;color:#fff1f6;border-radius:12px;padding:13px;font:13px Manrope;outline:none}
+select option{background:#1d0e19}
+.wide{grid-column:1/-1}
+.send{width:100%;margin-top:17px}
+.response{display:none;margin-top:18px;text-align:center;border:1px solid #ff9fbd55;background:#ff9fbd12;padding:18px;border-radius:16px;line-height:1.8;color:#ffe5ed}
+.response.show{display:block}
+.response strong{display:block;font:28px 'Playfair Display';margin-bottom:8px}
+footer{text-align:center;color:#a98b9a;font-size:10px;letter-spacing:.18em;margin:25px 0}
+.float{position:fixed;bottom:-30px;pointer-events:none;z-index:5;color:#ff9fbd;animation:rise 8s linear forwards}
+@keyframes rise{0%{transform:translateY(0) rotate(0);opacity:0}12%{opacity:.7}90%{opacity:.5}100%{transform:translateY(-110vh) rotate(40deg);opacity:0}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.hero{min-height:86vh}.panel{border-radius:22px}}
+</style>
 </head>
 <body>
-  <div class="glow"></div>
-  <main class="wrap">
-    <div class="topline"><span></span> маленькое приглашение <span></span></div>
-    <section class="card">
-      <p class="eyebrow">для особенной девушки</p>
-      <h1>Сабрина,<br><em>это для тебя</em></h1>
-      <p class="subtitle">Я хочу провести с тобой ещё один красивый вечер. Без спешки, без лишних забот — просто мы, разговоры, улыбки и немного волшебства.</p>
-      <div class="heartline"><span class="heart">♥</span></div>
-      <p class="question">Пойдёшь со мной на свидание?</p>
-      <div class="actions">
-        <button class="yes" id="yesBtn">Конечно, да! ❤️</button>
-        <button class="maybe" id="noBtn">Я подумаю 😊</button>
-      </div>
-      <p class="tiny">P.S. Правильный ответ я, конечно, уже предчувствую.</p>
+<main>
+<section class="hero">
+<div class="kicker">одно маленькое письмо для тебя</div>
+<div class="ornament">✧　♡　✧</div>
+<h1>Сабрина</h1>
+<p>Если бы мне предложили выбрать место, где я хочу оказаться прямо сейчас, я бы выбрал рядом с тобой.</p>
+<div class="ornament">♥</div>
+<div class="scroll">листай дальше</div>
+</section>
 
-      <div class="form" id="dateForm">
-        <h2>Тогда договорились? ✨</h2>
-        <p class="hint">Выбери, каким ты представляешь наш вечер.</p>
-        <div class="fields">
-          <div class="field"><label for="date">Дата</label><input id="date" type="date"></div>
-          <div class="field"><label for="time">Время</label><input id="time" type="time" value="18:00"></div>
-          <div class="field full"><label for="place">Как проведём вечер?</label>
-            <select id="place">
-              <option>Уютный ужин вдвоём 🍝</option>
-              <option>Прогулка и вкусный кофе ☕</option>
-              <option>Кино и обнимашки 🎬</option>
-              <option>Сюрприз от тебя ❤️</option>
-            </select>
-          </div>
-          <div class="field full"><label for="note">Можешь оставить мне пожелание (необязательно)</label><input id="note" type="text" maxlength="120" placeholder="Например: хочу много цветов 🌷"></div>
-        </div>
-        <button class="yes send" id="sendBtn">Отправить мой ответ 💌</button>
-        <div class="result" id="result">
-          <strong>Ура, у нас свидание! ❤️</strong>
-          Скопируй ответ и отправь его мне — я уже начинаю ждать этот вечер.
-          <button class="copy" id="copyBtn">Скопировать ответ</button>
-        </div>
-      </div>
-    </section>
-    <p class="footer">Сделано с теплом. Только для тебя. ♥</p>
-  </main>
-  <script>
-    const yesBtn=document.getElementById('yesBtn');
-    const noBtn=document.getElementById('noBtn');
-    const form=document.getElementById('dateForm');
-    const result=document.getElementById('result');
-    let responseText='';
-    yesBtn.addEventListener('click',()=>{form.classList.add('show');form.scrollIntoView({behavior:'smooth',block:'nearest'});hearts();});
-    noBtn.addEventListener('click',()=>{noBtn.textContent='Может, всё-таки да? 🥺';noBtn.style.transform=`translateX(${Math.random()*16-8}px)`;});
-    document.getElementById('sendBtn').addEventListener('click',()=>{
-      const date=document.getElementById('date').value;
-      const time=document.getElementById('time').value;
-      const place=document.getElementById('place').value;
-      const note=document.getElementById('note').value.trim();
-      const niceDate=date?new Date(date+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'}):'дату выберем вместе';
-      responseText=`Согласна на свидание! ❤️\nДата: ${niceDate}\nВремя: ${time||'обсудим'}\nПлан: ${place}${note?'\nПожелание: '+note:''}`;
-      result.classList.add('show');
-      result.scrollIntoView({behavior:'smooth',block:'nearest'});
-      hearts();
-    });
-    document.getElementById('copyBtn').addEventListener('click',async()=>{
-      try{await navigator.clipboard.writeText(responseText);document.getElementById('copyBtn').textContent='Скопировано! ❤️';}
-      catch(e){const t=document.createElement('textarea');t.value=responseText;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();document.getElementById('copyBtn').textContent='Скопировано! ❤️';}
-    });
-    function hearts(){for(let i=0;i<9;i++){const h=document.createElement('div');h.className='float';h.textContent=['♥','♡','✦'][i%3];h.style.left=(Math.random()*92+3)+'vw';h.style.animationDelay=(Math.random()*.8)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),8000);}}
-  </script>
+<section class="panel">
+<p class="section-tag">от всего сердца</p>
+<h2>Есть кое-что, что я хочу тебе сказать…</h2>
+<p class="copy">Мне нравится твоя улыбка, твой голос и то особенное чувство спокойствия, которое появляется, когда ты рядом. Даже обычный день становится лучше, если в нём есть ты. Я не обещаю идеальный вечер — я обещаю своё внимание, искренность и желание сделать тебя счастливой.</p>
+<div class="heart-divider">♡　♡　♡</div>
+<p class="copy">Я хочу снова держать тебя за руку, обнять крепко-крепко и забыть обо всём вокруг хотя бы на несколько часов.</p>
+<div class="signature">Твой человек ❤️</div>
+<div class="photo-frame" id="photoFrame">
+<label for="photoInput">♡<br>Здесь можно добавить ваше совместное фото<br><small>Нажми, чтобы выбрать фотографию на компьютере</small></label>
+<img id="preview" alt="Ваше фото" hidden>
+<input id="photoInput" type="file" accept="image/*">
+</div>
+</section>
+
+<section class="panel">
+<p class="section-tag">самый важный вопрос</p>
+<h2>Можно украсть тебя на один вечер?</h2>
+<p class="copy">Только ты и я. Немного романтики, вкусная еда, прогулка и много-много объятий.</p>
+<div class="heart-divider">✧　♥　✧</div>
+<p class="question">Ты пойдёшь со мной на свидание?</p>
+<div class="buttons">
+<button class="primary" id="yes">Да, очень хочу! ❤️</button>
+<button class="secondary" id="think">Дай подумать 🙈</button>
+</div>
+<div class="form" id="form">
+<h2>Тогда выбери наш вечер ✨</h2>
+<p class="copy" style="margin-bottom:20px">Мне важно, чтобы тебе было хорошо.</p>
+<div class="grid">
+<label class="field">Дата<input id="date" type="date"></label>
+<label class="field">Время<input id="time" type="time" value="18:00"></label>
+<label class="field wide">Как проведём время?
+<select id="plan">
+<option>Романтический ужин при свечах 🕯️</option>
+<option>Прогулка и кофе под вечер ☕</option>
+<option>Кино, вкусности и обнимашки 🎬</option>
+<option>Пусть это будет сюрприз ❤️</option>
+</select></label>
+<label class="field wide">Твоё маленькое пожелание<textarea id="wish" rows="2" placeholder="Что сделает этот вечер идеальным?"></textarea></label>
+</div>
+<button class="primary send" id="send">Отправить ответ 💌</button>
+<div class="response" id="response"><strong>Это будет наш вечер! ❤️</strong><span id="responseText"></span><br><button class="secondary" id="copy">Скопировать ответ</button></div>
+</div>
+</section>
+<footer>СОЗДАНО С ЛЮБОВЬЮ · ТОЛЬКО ДЛЯ САБРИНЫ ♥</footer>
+</main>
+<script>
+const form=document.getElementById('form'),response=document.getElementById('response');
+let answer='';
+function hearts(){for(let i=0;i<16;i++){let e=document.createElement('span');e.className='float';e.textContent=['♥','♡','✧'][i%3];e.style.left=Math.random()*100+'vw';e.style.fontSize=(14+Math.random()*18)+'px';e.style.animationDelay=Math.random()*.9+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),8500)}}
+document.getElementById('yes').onclick=()=>{form.classList.add('show');form.scrollIntoView({behavior:'smooth',block:'center'});hearts()};
+document.getElementById('think').onclick=()=>{let b=document.getElementById('think');b.textContent='Я буду очень рад, если да 🥹';hearts()};
+document.getElementById('send').onclick=()=>{
+let d=document.getElementById('date').value,t=document.getElementById('time').value,p=document.getElementById('plan').value,w=document.getElementById('wish').value.trim();
+let ds=d?new Date(d+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'}):'дату выберем вместе';
+answer=`Согласна на свидание! ❤️\nДата: ${ds}\nВремя: ${t||'обсудим'}\nПлан: ${p}${w?'\nПожелание: '+w:''}`;
+document.getElementById('responseText').textContent=`Дата: ${ds} · Время: ${t||'обсудим'} · ${p}${w?' · Пожелание: '+w:''}`;
+response.classList.add('show');response.scrollIntoView({behavior:'smooth',block:'center'});hearts();
+};
+document.getElementById('copy').onclick=async()=>{try{await navigator.clipboard.writeText(answer)}catch(e){let a=document.createElement('textarea');a.value=answer;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}document.getElementById('copy').textContent='Скопировано! ❤️'};
+document.getElementById('photoInput').onchange=e=>{let f=e.target.files[0];if(!f)return;let img=document.getElementById('preview');img.src=URL.createObjectURL(f);img.hidden=false;document.querySelector('#photoFrame label').hidden=true};
+</script>
 </body>
 </html>
