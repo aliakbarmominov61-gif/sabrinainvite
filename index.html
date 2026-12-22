@@ -1,0 +1,328 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для Сабрины ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ffe0eb, #fff0f3, #ffd1dc);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    color: #713447;
+    overflow-x: hidden;
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    color: #ff7299;
+    animation: float 7s linear infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 480px;
+    background: rgba(255,255,255,0.88);
+    border-radius: 28px;
+    padding: 35px 25px;
+    text-align: center;
+    box-shadow: 0 15px 50px rgba(180,70,110,0.15);
+    border: 1px solid white;
+}
+
+.emoji {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-size: 30px;
+    color: #d94d79;
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.divider {
+    width: 60px;
+    height: 3px;
+    background: #f49bb6;
+    margin: 20px auto;
+    border-radius: 5px;
+}
+
+.question {
+    font-size: 21px;
+    font-weight: 600;
+    margin: 20px 0;
+}
+
+button, select, input {
+    font: inherit;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+}
+
+.yes {
+    background: linear-gradient(135deg, #ed6793, #d94477);
+    color: white;
+    padding: 15px 25px;
+    border-radius: 30px;
+    font-size: 17px;
+    width: 100%;
+    box-shadow: 0 5px 15px #e9a0b8;
+}
+
+.no {
+    background: #fff0f4;
+    color: #d94d79;
+    padding: 13px 25px;
+    border-radius: 30px;
+    margin-top: 12px;
+    width: 100%;
+}
+
+.form {
+    display: none;
+    margin-top: 25px;
+    text-align: left;
+}
+
+.form label {
+    display: block;
+    margin: 15px 0 7px;
+    font-weight: 600;
+}
+
+.form input, .form select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #f2b5c8;
+    border-radius: 12px;
+    background: #fff8fa;
+    color: #713447;
+    outline: none;
+}
+
+.submit {
+    margin-top: 22px;
+}
+
+.result {
+    display: none;
+    margin-top: 25px;
+    background: #fff0f5;
+    padding: 20px;
+    border-radius: 18px;
+    line-height: 1.8;
+}
+
+.copy {
+    margin-top: 15px;
+    background: #d94d79;
+    color: white;
+    padding: 12px;
+    border-radius: 12px;
+    width: 100%;
+}
+
+.footer {
+    font-size: 13px;
+    color: #bd8297;
+    margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="emoji">💌</div>
+
+    <h1>Сабрина ❤️</h1>
+
+    <div class="divider"></div>
+
+    <p class="subtitle">
+        У меня есть кое-что особенное для тебя...
+        <br><br>
+        Я хочу провести с тобой один прекрасный вечер.
+        Только ты, я и немного счастливых моментов.
+    </p>
+
+    <p class="question">
+        Ты согласишься пойти со мной на свидание? 🥹
+    </p>
+
+    <button class="yes" onclick="showForm()">
+        Да, с удовольствием ❤️
+    </button>
+
+    <button class="no" onclick="sayNo()">
+        Нет 🙈
+    </button>
+
+    <div class="form" id="form">
+
+        <div class="divider"></div>
+
+        <h2 style="text-align:center;color:#d94d79">
+            Ура! 🥰
+        </h2>
+
+        <p style="text-align:center;margin-top:10px">
+            Тогда давай выберем наш вечер!
+        </p>
+
+        <label for="date">📅 Когда встретимся?</label>
+        <input type="date" id="date">
+
+        <label for="time">🕒 Во сколько?</label>
+        <select id="time">
+            <option value="16:00">16:00</option>
+            <option value="17:00">17:00</option>
+            <option value="18:00">18:00</option>
+            <option value="19:00">19:00</option>
+            <option value="20:00">20:00</option>
+        </select>
+
+        <label for="food">🍓 Что будем кушать?</label>
+        <select id="food">
+            <option value="Пицца">Пицца 🍕</option>
+            <option value="Суши">Суши 🍣</option>
+            <option value="Бургеры">Бургеры 🍔</option>
+            <option value="Десерт и кофе">Десерт и кофе ☕</option>
+            <option value="Выбирай сам">Удиви меня ❤️</option>
+        </select>
+
+        <label for="place">📍 Куда пойдём?</label>
+        <select id="place">
+            <option value="Ресторан">В ресторан</option>
+            <option value="Кафе">В уютное кафе</option>
+            <option value="Прогулка">На прогулку</option>
+            <option value="Сюрприз">Пусть будет сюрприз</option>
+        </select>
+
+        <button class="yes submit" onclick="finish()">
+            Подтвердить свидание 💗
+        </button>
+    </div>
+
+    <div class="result" id="result">
+        <h2>Это будет прекрасный вечер! ❤️</h2>
+        <p id="answer"></p>
+        <button class="copy" onclick="copyAnswer()">
+            Скопировать мой ответ 💌
+        </button>
+    </div>
+
+    <div class="footer">
+        Сделано с любовью специально для тебя ❤️
+    </div>
+
+</div>
+
+<script>
+let finalMessage = "";
+
+function showForm() {
+    document.getElementById("form").style.display = "block";
+    document.getElementById("form").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function sayNo() {
+    alert("Может, всё-таки подаришь мне один вечер? 🥺❤️");
+}
+
+function finish() {
+    const date = document.getElementById("date").value;
+    const time = document.getElementById("time").value;
+    const food = document.getElementById("food").value;
+    const place = document.getElementById("place").value;
+
+    if (!date) {
+        alert("Выбери, пожалуйста, дату свидания ❤️");
+        return;
+    }
+
+    finalMessage =
+        "Сабрина согласилась на свидание! ❤️\n" +
+        "Дата: " + date + "\n" +
+        "Время: " + time + "\n" +
+        "Еда: " + food + "\n" +
+        "Место: " + place;
+
+    document.getElementById("answer").innerText =
+        "Дата: " + date +
+        "\nВремя: " + time +
+        "\nЕда: " + food +
+        "\nМесто: " + place;
+
+    document.getElementById("result").style.display = "block";
+    document.getElementById("result").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function copyAnswer() {
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(finalMessage)
+            .then(() => alert("Ответ скопирован! Отправь его любимому ❤️"))
+            .catch(() => alert(finalMessage));
+    } else {
+        alert(finalMessage);
+    }
+}
+
+for (let i = 0; i < 12; i++) {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = "♥";
+    heart.style.left = Math.random() * 100 + "%";
+    heart.style.animationDelay = Math.random() * 7 + "s";
+    heart.style.fontSize = (15 + Math.random() * 20) + "px";
+    document.body.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
